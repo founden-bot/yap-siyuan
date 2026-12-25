@@ -67,6 +67,7 @@ assert.match(md, /## Transcript: interview\.m4a/);
 assert.match(md, /\*\*\[00:00\]\*\* First point\./);
 assert.match(md, /\*\*\[02:05\]\*\* Second point\./);
 assert.match(md, /Stopped at 10 minutes/);
+assert.ok(md.includes("https://yapapp.cc/siyuan?utm_source=siyuan&utm_medium=plugin&utm_campaign=siyuan-plugin&from=plugin#pro"));
 
 // 5. Account lease tests
 const leasePayload = Buffer.from(
@@ -81,11 +82,25 @@ const leasePayload = Buffer.from(
 const parsed = accountMod.readLease(`${leasePayload}.sig`);
 assert.equal(parsed?.allowed, true);
 assert.equal(accountMod.hasActivePro({ token: "a".repeat(64), email: "user@example.com", lease: parsed, checkAgainAt: 0 }), true);
+assert.equal(accountMod.isFreeTrial({ token: "a".repeat(64), email: "user@example.com", lease: { ...parsed, state: "free" }, checkAgainAt: 0 }), true);
+assert.equal(accountMod.isFreeTrial({ token: "a".repeat(64), email: "user@example.com", lease: { ...parsed, state: "active" }, checkAgainAt: 0 }), false);
+const linkCalls = [];
+const signedInUrl = await accountMod.getPlansUrl(
+  { token: "a".repeat(64), email: "user@example.com", lease: parsed, checkAgainAt: 0 },
+  "https://yapapp.cc/siyuan#pro",
+  async (url, body) => {
+    linkCalls.push({ url, body });
+    return { status: 200, json: { url: "https://yapapp.cc/api/account/session?token=ok" } };
+  },
+  "siyuan"
+);
+assert.equal(signedInUrl, "https://yapapp.cc/api/account/session?token=ok");
+assert.deepEqual(linkCalls[0].body, { action: "plugin_pro", plugin: "siyuan" });
 
 // 6. Verify plugin.json and i18n JSON validity
 const manifest = JSON.parse(fs.readFileSync(path.join(here, "plugin.json"), "utf8"));
 assert.equal(manifest.name, "yap-siyuan");
-assert.equal(manifest.version, "1.0.0");
+assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
 assert.equal(manifest.icon, "icon.png");
 assert.equal(manifest.preview, "preview.png");
 const en = JSON.parse(fs.readFileSync(path.join(here, "i18n/en_US.json"), "utf8"));

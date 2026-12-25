@@ -1,6 +1,6 @@
 {
   "name": "yap-siyuan",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline voice dictation and local audio file transcription for SiYuan powered by on-device Whisper WebAssembly.",
   "main": "index.js",
   "scripts": {

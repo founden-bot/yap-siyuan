@@ -57,6 +57,10 @@ export function hasActivePro(account: YapAccount | null | undefined, now = Date.
   return false;
 }
 
+export function isFreeTrial(account: YapAccount | null | undefined, now = Date.now()): boolean {
+  return hasActivePro(account, now) && account?.lease?.state === "free";
+}
+
 export async function sha256Hex(data: ArrayBuffer | Uint8Array): Promise<string> {
   const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
   const digest = await crypto.subtle.digest(
@@ -151,11 +155,13 @@ export async function refreshAccount(
 export async function getPlansUrl(
   account: YapAccount | null,
   fallbackUrl: string,
-  post: HttpPostFn = fetchJsonPost
+  post: HttpPostFn = fetchJsonPost,
+  plugin?: "obsidian" | "logseq" | "siyuan" | "zotero"
 ): Promise<string> {
   if (!account) return fallbackUrl;
   try {
-    const res = await post(`${YAP_SITE}/api/desktop/link`, { action: "trial" }, account.token);
+    const body = plugin ? { action: "plugin_pro", plugin } : { action: "trial" };
+    const res = await post(`${YAP_SITE}/api/desktop/link`, body, account.token);
     const url = typeof res.json.url === "string" ? res.json.url : "";
     if (url && new URL(url).origin === YAP_SITE) return url;
     return fallbackUrl;

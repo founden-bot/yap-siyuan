@@ -29,7 +29,7 @@ Offline voice dictation and local audio file transcription inside [SiYuan](https
 | Saved voice templates | Up to 3 | Up to 500 |
 | Native desktop and mobile apps | Separate trial | Included (macOS, Windows, iOS, Android) |
 
-Learn more or get Yap Pro at [yapapp.cc/siyuan](https://yapapp.cc/siyuan).
+Learn more or get Yap Pro at [yapapp.cc/siyuan#pro](https://yapapp.cc/siyuan#pro).
 
 ## Building from source
 

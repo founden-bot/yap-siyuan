@@ -108,6 +108,7 @@ export const ORT_WASM = {
 
 export const YAP_LINKS = {
   siyuanPage: "https://yapapp.cc/siyuan?utm_source=siyuan&utm_medium=plugin&utm_campaign=siyuan-plugin",
+  proPage: "https://yapapp.cc/siyuan?utm_source=siyuan&utm_medium=plugin&utm_campaign=siyuan-plugin&from=plugin#pro",
   pricingPage: "https://yapapp.cc/pricing?utm_source=siyuan&utm_medium=plugin&utm_campaign=siyuan-plugin",
   downloadPage: "https://yapapp.cc/download?utm_source=siyuan&utm_medium=plugin&utm_campaign=siyuan-plugin",
   supportPage: "https://yapapp.cc/support",

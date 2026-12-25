@@ -2,6 +2,7 @@ import { Menu, Plugin, Setting, showMessage, type SiYuanProtyle } from "siyuan";
 import {
   getPlansUrl,
   hasActivePro,
+  isFreeTrial,
   refreshAccount,
   sendSignInCode,
   verifySignInCode,
@@ -421,6 +422,16 @@ export default class YapSiYuanPlugin extends Plugin {
         this.openSetting();
       },
     });
+    if (!this.isPro() || isFreeTrial(this.settings.account)) {
+      menu.addItem({
+        label: this.t("menuUpgradePro", "Upgrade to Yap Pro"),
+        click: () => {
+          void getPlansUrl(this.settings.account, YAP_LINKS.proPage, undefined, "siyuan").then((url) => {
+            window.open(url, "_blank", "noopener,noreferrer");
+          });
+        },
+      });
+    }
 
     const rect = this.topBarEl?.getBoundingClientRect();
     menu.open({
@@ -616,14 +627,20 @@ export default class YapSiYuanPlugin extends Plugin {
       const inserted = await this.insertText(md, true);
       showMessage(
         inserted
-          ? this.t("msgTranscriptInserted", "Yap: Inserted offline transcript for {file}.", {
-              file: file.name,
-            })
+          ? truncated
+            ? this.t(
+                "msgTranscriptTruncated",
+                "Yap: Inserted first {minutes} minutes of {file} (free limit). Upgrade to Yap Pro in settings for up to 240 minutes.",
+                { minutes: limits.audioMinutes, file: file.name }
+              )
+            : this.t("msgTranscriptInserted", "Yap: Inserted offline transcript for {file}.", {
+                file: file.name,
+              })
           : this.t(
               "msgCopiedFallback",
               "Yap: No active editor cursor found. Transcript copied to clipboard."
             ),
-        4500,
+        truncated ? 6000 : 4500,
         "info"
       );
     } catch (err) {
@@ -959,9 +976,12 @@ export default class YapSiYuanPlugin extends Plugin {
     if (this.settings.account) {
       const badge = document.createElement("div");
       badge.className = "yap-account-badge";
-      const statusText = this.isPro()
-        ? this.t("accountActivePro", "Yap Pro active")
-        : this.t("accountNoPro", "Free account (no active Pro plan)");
+      const freeTrial = isFreeTrial(this.settings.account);
+      const statusText = freeTrial
+        ? this.t("accountFreeTrial", "7-day free trial active")
+        : this.isPro()
+          ? this.t("accountActivePro", "Yap Pro active")
+          : this.t("accountNoPro", "Free account (no active Pro plan)");
       badge.textContent = this.t("accountSignedIn", "Signed in as {email} ({status})", {
         email: this.settings.account.email,
         status: statusText,
@@ -985,10 +1005,10 @@ export default class YapSiYuanPlugin extends Plugin {
 
       const upgradeBtn = document.createElement("button");
       upgradeBtn.type = "button";
-      upgradeBtn.className = "b3-button b3-button--outline";
+      upgradeBtn.className = !this.isPro() || freeTrial ? "b3-button" : "b3-button b3-button--outline";
       upgradeBtn.textContent = this.t("accountUpgrade", "Get Yap Pro / Desktop app");
       upgradeBtn.onclick = async () => {
-        const url = await getPlansUrl(this.settings.account, YAP_LINKS.siyuanPage);
+        const url = await getPlansUrl(this.settings.account, YAP_LINKS.proPage, undefined, "siyuan");
         window.open(url, "_blank", "noopener,noreferrer");
       };
 
@@ -1002,8 +1022,8 @@ export default class YapSiYuanPlugin extends Plugin {
         this.renderAccountControls(container);
       };
 
-      row.appendChild(refreshBtn);
       row.appendChild(upgradeBtn);
+      row.appendChild(refreshBtn);
       row.appendChild(signOutBtn);
       container.appendChild(row);
       return;
@@ -1026,7 +1046,7 @@ export default class YapSiYuanPlugin extends Plugin {
     upgradeLink.className = "b3-button";
     upgradeLink.textContent = this.t("accountUpgrade", "Get Yap Pro / Desktop app");
     upgradeLink.onclick = () => {
-      window.open(YAP_LINKS.siyuanPage, "_blank", "noopener,noreferrer");
+      window.open(YAP_LINKS.proPage, "_blank", "noopener,noreferrer");
     };
 
     row1.appendChild(emailInput);
