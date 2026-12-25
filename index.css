@@ -1,0 +1,74 @@
+/* Yap Voice Dictation for SiYuan */
+
+.yap-topbar-recording svg {
+  color: var(--b3-card-error-color, #d93025);
+  animation: yap-pulse 1.2s ease-in-out infinite;
+}
+
+.yap-topbar-working svg {
+  color: var(--b3-theme-primary, #4285f4);
+  opacity: 0.85;
+}
+
+@keyframes yap-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+.yap-setting-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.yap-setting-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.yap-setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.yap-setting-textarea {
+  width: 100%;
+  min-height: 88px;
+  font-family: var(--b3-font-family-code, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.yap-account-badge {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--b3-theme-surface);
+  border: 1px solid var(--b3-border-color);
+  display: inline-block;
+}
+
+.yap-slash-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.yap-slash-meta {
+  font-size: 12px;
+  opacity: 0.72;
+}

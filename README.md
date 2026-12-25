@@ -1,2 +1,43 @@
-# yap-siyuan
-Offline voice dictation and local audio file transcription plugin for SiYuan powered by on-device Whisper WebAssembly (99 languages, zero API key).
+# Yap Voice Dictation for SiYuan
+
+Offline voice dictation and local audio file transcription inside [SiYuan](https://b3log.org/siyuan/), powered by on-device Whisper WebAssembly. No OpenAI API key, no cloud transcription servers, and no audio ever leaves your computer.
+
+## Features
+
+- **Live offline voice dictation**: Click the microphone icon in the top bar, type `/yap` (or `/语音听写`) in any block, or press `Alt+Shift+Y` to speak directly into your SiYuan document.
+- **Offline audio file transcription**: Run `/yap-audio` (or right-click the top-bar microphone) to pick any `.m4a`, `.mp3`, `.wav`, `.ogg`, `.webm`, `.flac`, `.aac`, or `.mp4` recording and insert a clean Markdown transcript with `[MM:SS]` timestamps.
+- **99 languages including English and Chinese**: Choose English (`whisper-base.en`), Chinese (`zh`), any of 25 common languages, or automatic 99-language detection.
+- **Local workspace vocabulary**: Reads your SiYuan document titles locally through SiYuan's localhost SQL API so people, projects, and technical terms are spelled accurately when dictated.
+- **Custom words and voice templates**: Add personal spelling rules (`SiYuan = sea yuan, see one`) or highlight any word and run `Add selected text to custom words`. Define spoken phrases that expand into Markdown blocks.
+- **Works across desktop, web, and mobile**: Pure standard web APIs (`WebAssembly`, `Web Worker`, `MediaRecorder`, `AudioContext`) with zero Node.js filesystem dependencies (`backends: ["all"]`, `frontends: ["all"]`).
+
+## Privacy and first-run download
+
+- **Zero network requests on load**: Installing or enabling the plugin does not contact any external server.
+- **One-time local model download**: The first time you dictate or transcribe, Yap downloads the SHA-256-verified ONNX WebAssembly runtime (~14 MB) and pinned Whisper weights (~77 MB Base or ~41 MB Tiny) into local browser cache. After that, dictation and transcription run offline.
+- **Audio stays on your device**: Microphone audio, local audio files, transcripts, document titles, and custom words never leave your machine.
+- **Optional Yap Pro sign-in**: Only if you choose to sign in with a [Yap Pro](https://yapapp.cc/siyuan) account does the plugin verify your licence status with `yapapp.cc` using a random device token.
+
+## Free vs Yap Pro
+
+| Feature | Free (no account) | Yap Pro |
+| --- | --- | --- |
+| Live on-device voice dictation | Unlimited | Unlimited |
+| Local audio file transcription | Up to 10 minutes per file | Up to 240 minutes per file |
+| Custom words | Up to 5 | Up to 1,000 |
+| Workspace document titles | Up to 10 | Up to 1,000 |
+| Saved voice templates | Up to 3 | Up to 500 |
+| Native desktop and mobile apps | Separate trial | Included (macOS, Windows, iOS, Android) |
+
+Learn more or get Yap Pro at [yapapp.cc/siyuan](https://yapapp.cc/siyuan).
+
+## Building from source
+
+```bash
+node build.mjs
+node test.mjs
+```
+
+## License
+
+MIT License. Copyright (c) 2026 O-mega Enterprise, Inc. (Yap).

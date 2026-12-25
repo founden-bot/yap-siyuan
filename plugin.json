@@ -1,0 +1,47 @@
+{
+  "name": "yap-siyuan",
+  "author": "Yap",
+  "url": "https://github.com/founden-bot/yap-siyuan",
+  "version": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "backends": [
+    "all"
+  ],
+  "frontends": [
+    "all"
+  ],
+  "disabledInPublish": true,
+  "displayName": {
+    "default": "Yap Voice Dictation",
+    "zh-CN": "Yap 离线语音听写"
+  },
+  "description": {
+    "default": "Offline voice dictation and local audio file transcription inside SiYuan using on-device Whisper WebAssembly. Supports 99 languages, workspace vocabulary, voice templates, and zero cloud audio uploads.",
+    "zh-CN": "基于本地 Whisper WebAssembly 的思源笔记离线语音听写与音频转录插件。支持中英文及 99 种语言、工作空间词库、语音模板，无需 API 密钥，音频永不上传云端。"
+  },
+  "readme": {
+    "default": "README.md",
+    "zh-CN": "README_zh_CN.md"
+  },
+  "icon": "icon.png",
+  "preview": "preview.png",
+  "funding": {
+    "custom": [
+      "https://yapapp.cc/siyuan"
+    ]
+  },
+  "keywords": [
+    "voice dictation",
+    "speech to text",
+    "whisper",
+    "offline",
+    "audio transcription",
+    "voice notes",
+    "yap",
+    "语音输入",
+    "语音听写",
+    "语音转文字",
+    "离线语音",
+    "音频转录"
+  ]
+}
