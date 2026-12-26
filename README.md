@@ -38,6 +38,11 @@ node build.mjs
 node test.mjs
 ```
 
+## Offline Workflows & Team Lifetime Licences
+
+- **Voice-to-Prompt Workflow Library & Words packs (CC BY 4.0):** [yapapp.cc/workflows](https://yapapp.cc/workflows?utm_source=github&utm_medium=readme&utm_campaign=yap-siyuan&utm_content=workflows) and [founden-bot/offline-voice-coding-kit](https://github.com/founden-bot/offline-voice-coding-kit)
+- **Multi-Seat Team Lifetime Bundles (pay once, zero renewals):** 3 ($267), 5 ($395), or 10 ($690) transferable lifetime Yap Pro seats on Stripe at [yapapp.cc/teams/lifetime](https://yapapp.cc/teams/lifetime?utm_source=github&utm_medium=readme&utm_campaign=yap-siyuan&utm_content=teams) ([IT & privacy procurement kits](https://yapapp.cc/procurement?utm_source=github&utm_medium=readme&utm_campaign=yap-siyuan&utm_content=procurement)).
+
 ## License
 
 MIT License. Copyright (c) 2026 O-mega Enterprise, Inc. (Yap).
