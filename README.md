@@ -59,3 +59,5 @@ Built for SiYuan local-first note-takers who want speech recognition that never 
 ## License
 
 MIT License. Copyright (c) 2026 O-mega Enterprise, Inc. (Yap).
+
+- **Self-hosted Nextcloud & LibreOffice Writer:** [Yap for Nextcloud (AGPL-3.0, browser-local Whisper, zero GPU server)](https://yapapp.cc/nextcloud?utm_source=github&utm_medium=readme&utm_campaign=yap-siyuan&utm_content=nextcloud) ([Deutsch](https://yapapp.cc/de/nextcloud)) and [Yap for LibreOffice Writer (.oxt, MIT)](https://yapapp.cc/libreoffice?utm_source=github&utm_medium=readme&utm_campaign=yap-siyuan&utm_content=libreoffice) ([Deutsch](https://yapapp.cc/de/libreoffice)).
