@@ -40,6 +40,9 @@ async function ensureModel(req: WorkerRequest): Promise<AsrPipeline> {
   }
 
   env.allowLocalModels = false;
+  // The library checks which files a model has without passing the pinned revision on: it asked the network for "main"
+  // at every start, so nothing worked offline. With the revision in the address itself it finds its own saved copy.
+  env.remotePathTemplate = `{model}/resolve/${req.revision}/`;
   env.useWasmCache = false;
   if (req.mjsUrl && req.wasmUrl) {
     env.backends.onnx.wasm.wasmPaths = {
