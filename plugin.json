@@ -2,7 +2,7 @@
   "name": "yap-siyuan",
   "author": "Yap",
   "url": "https://github.com/founden-bot/yap-siyuan",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minAppVersion": "3.0.0",
   "backends": [
     "all"

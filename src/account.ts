@@ -50,6 +50,9 @@ export function hasActivePro(account: YapAccount | null | undefined, now = Date.
   const lease = account?.lease;
   if (!lease?.allowed) return false;
   if (now < lease.expiresAt) return true;
+  // How long Pro goes on without a connection: the site signs it, up to a year and never past the end of the plan.
+  if (typeof lease.offlineUntil === "number" && Number.isFinite(lease.offlineUntil)) return now < lease.offlineUntil;
+  // A sign-in from before the site signed it.
   if (typeof lease.until === "number" && Number.isFinite(lease.until)) {
     const offlineCeiling = (lease.issuedAt ?? 0) + OFFLINE_DAYS * 24 * HOUR;
     return now < Math.min(lease.until, offlineCeiling);

@@ -82,6 +82,10 @@ const leasePayload = Buffer.from(
 const parsed = accountMod.readLease(`${leasePayload}.sig`);
 assert.equal(parsed?.allowed, true);
 assert.equal(accountMod.hasActivePro({ token: "a".repeat(64), email: "user@example.com", lease: parsed, checkAgainAt: 0 }), true);
+// The site signs how long Pro works without a connection: a year for a plan paid once
+const forGood = { token: "a".repeat(64), email: "user@example.com", checkAgainAt: 0, lease: { kind: "lease", allowed: true, state: "pro", issuedAt: Date.now(), expiresAt: Date.now() + 864e5, until: Date.now() + 864e5, offlineUntil: Date.now() + 365 * 864e5 } };
+assert.equal(accountMod.hasActivePro(forGood, Date.now() + 60 * 864e5), true);
+assert.equal(accountMod.hasActivePro(forGood, Date.now() + 366 * 864e5), false);
 assert.equal(accountMod.isFreeTrial({ token: "a".repeat(64), email: "user@example.com", lease: { ...parsed, state: "free" }, checkAgainAt: 0 }), true);
 assert.equal(accountMod.isFreeTrial({ token: "a".repeat(64), email: "user@example.com", lease: { ...parsed, state: "active" }, checkAgainAt: 0 }), false);
 const linkCalls = [];
