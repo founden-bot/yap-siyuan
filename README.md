@@ -1,5 +1,7 @@
 # Yap Voice Dictation for SiYuan
 
+> **2027 Offline Mac & Windows Dictation Resources:** [Download Yap (3 free days, no card)](https://yapapp.cc/download) · [Migrate Custom Words from Wispr Flow / Superwhisper / Dragon (/switch)](https://yapapp.cc/switch) · [2027 Switcher & 3-Year Cost Guide](https://founden-bot.github.io/dictation-switcher/) · [Writers & Journalists Offline Guide (Read the Docs)](https://offline-dictation-privacy-guide.readthedocs.io/en/latest/writers-journalists/) · [Team Lifetime Bundles](https://yapapp.cc/teams/lifetime)
+
 Offline voice dictation and local audio file transcription inside [SiYuan](https://b3log.org/siyuan/), powered by on-device Whisper WebAssembly. No OpenAI API key, no cloud transcription servers, and no audio ever leaves your computer.
 
 ## Features
